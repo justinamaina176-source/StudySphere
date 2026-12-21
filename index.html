@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySphere | Your Study Space</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f7f4ff;
+      color: #30234a;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: #fff;
+      padding: 30px 20px;
+      border-right: 1px solid #e9e1f7;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 45px;
+      font-size: 23px;
+      font-weight: bold;
+      color: #7044b8;
+    }
+
+    .logo {
+      background: #8155c9;
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .nav-label {
+      color: #a59bb3;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin: 25px 0 12px;
+    }
+
+    nav a {
+      display: block;
+      text-decoration: none;
+      color: #756b85;
+      padding: 13px;
+      border-radius: 10px;
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
+    nav a:hover, nav a.active {
+      background: #f0e9ff;
+      color: #7044b8;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      gap: 15px;
+    }
+
+    .topbar p {
+      color: #92879f;
+      margin-top: 7px;
+    }
+
+    .avatar {
+      background: #e8dcff;
+      color: #7044b8;
+      padding: 13px;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    .welcome {
+      background: linear-gradient(120deg, #8051c5, #b18be9);
+      color: white;
+      padding: 35px;
+      border-radius: 20px;
+      margin-bottom: 35px;
+    }
+
+    .welcome h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .welcome p {
+      line-height: 1.6;
+      opacity: .9;
+    }
+
+    .section-title {
+      margin-bottom: 20px;
+      font-size: 21px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 23px;
+      border-radius: 16px;
+      border: 1px solid #eee7f8;
+      min-height: 145px;
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px #7050a51a;
+    }
+
+    .card .emoji {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .card p {
+      color: #94899f;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 45px;
+      color: #a59bb3;
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 18px;
+      }
+
+      .brand {
+        margin-bottom: 15px;
+      }
+
+      nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      nav a {
+        white-space: nowrap;
+      }
+
+      main {
+        padding: 22px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome h2 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">S</div>
+      StudySphere
+    </div>
+
+    <p class="nav-label">MENU</p>
+
+    <nav>
+      <a href="#" class="active">🏠 Home</a>
+      <a href="#planner">📅 Study Planner</a>
+      <a href="#focus">⏱️ Focus Zone</a>
+      <a href="#grades">📊 Grade Tracker</a>
+      <a href="#quiz">🧠 Quiz Zone</a>
+      <a href="#notes">📝 Notes Library</a>
+      <a href="#goals">🎯 Daily Goals</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Your space to learn, grow and achieve.</p>
+      </div>
+      <div class="avatar">S</div>
+    </div>
+
+    <section class="welcome">
+      <h2>Welcome to StudySphere! 💜</h2>
+      <p>Your learning journey starts here. Organise your studies,
+      stay focused and make every study session count.</p>
+    </section>
+
+    <h2 class="section-title">Your Learning Space</h2>
+
+    <div class="cards">
+      <div class="card" id="planner">
+        <div class="emoji">📅</div>
+        <h3>Study Planner</h3>
+        <p>Organise your subjects and plan your study sessions.</p>
+      </div>
+
+      <div class="card" id="focus">
+        <div class="emoji">⏱️</div>
+        <h3>Focus Zone</h3>
+        <p>Use focused study sessions and breaks.</p>
+      </div>
+
+      <div class="card" id="grades">
+        <div class="emoji">📊</div>
+        <h3>Grade Tracker</h3>
+        <p>Keep track of your academic progress.</p>
+      </div>
+
+      <div class="card" id="quiz">
+        <div class="emoji">🧠</div>
+        <h3>Quiz Zone</h3>
+        <p>Test your knowledge and practise what you've learnt.</p>
+      </div>
+
+      <div class="card" id="notes">
+        <div class="emoji">📝</div>
+        <h3>Notes Library</h3>
+        <p>Keep your learning notes organised in one place.</p>
+      </div>
+
+      <div class="card" id="goals">
+        <div class="emoji">🎯</div>
+        <h3>Daily Goals</h3>
+        <p>Set daily study goals and celebrate your progress.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      Made with 💜 for students everywhere · StudySphere
+    </div>
+  </main>
+
+</body>
+</html>
