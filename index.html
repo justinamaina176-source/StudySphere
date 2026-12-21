@@ -334,11 +334,30 @@
 </div>
 
 
-      <div class="card" id="focus">
-        <div class="emoji">⏱️</div>
-        <h3>Focus Zone</h3>
-        <p>Use focused study sessions and breaks.</p>
-      </div>
+      
+<div class="card" id="focus">
+  <div class="emoji">⏱️</div>
+  <h3>Focus Zone</h3>
+  <p>Stay focused, one session at a time.</p>
+
+  <div id="timerMode">Study Session</div>
+
+  <div id="timerDisplay" style="font-size: 42px; font-weight: bold; color: #8155c9; margin: 20px 0;">
+    25:00
+  </div>
+
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <button id="startTimer">Start</button>
+    <button id="pauseTimer">Pause</button>
+    <button id="resetTimer">Reset</button>
+  </div>
+
+  <div style="display: flex; gap: 8px; margin-top: 12px;">
+    <button id="studyMode">Study: 25 min</button>
+    <button id="breakMode">Break: 5 min</button>
+  </div>
+</div>
+
 
       <div class="card" id="grades">
         <div class="emoji">📊</div>
@@ -430,6 +449,67 @@ plannerForm.addEventListener("submit", function(event) {
 displayTasks();
 
 </script>
+<script>
+let timerSeconds = 25 * 60;
+let timerInterval = null;
+let currentMode = "study";
 
+const timerDisplay = document.getElementById("timerDisplay");
+const timerMode = document.getElementById("timerMode");
+
+function updateTimerDisplay() {
+  const minutes = Math.floor(timerSeconds / 60);
+  const seconds = timerSeconds % 60;
+
+  timerDisplay.textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+document.getElementById("startTimer").addEventListener("click", () => {
+  if (timerInterval) return;
+
+  timerInterval = setInterval(() => {
+    if (timerSeconds > 0) {
+      timerSeconds--;
+      updateTimerDisplay();
+    } else {
+      pauseTimer();
+      alert("Session complete! Great work!");
+    }
+  }, 1000);
+});
+
+document.getElementById("pauseTimer").addEventListener("click", pauseTimer);
+
+document.getElementById("resetTimer").addEventListener("click", () => {
+  pauseTimer();
+  timerSeconds = currentMode === "study" ? 25 * 60 : 5 * 60;
+  updateTimerDisplay();
+});
+
+document.getElementById("studyMode").addEventListener("click", () => {
+  pauseTimer();
+  currentMode = "study";
+  timerSeconds = 25 * 60;
+  timerMode.textContent = "Study Session";
+  updateTimerDisplay();
+});
+
+document.getElementById("breakMode").addEventListener("click", () => {
+  pauseTimer();
+  currentMode = "break";
+  timerSeconds = 5 * 60;
+  timerMode.textContent = "Short Break";
+  updateTimerDisplay();
+});
+
+updateTimerDisplay();
+</script>
 </body>
 </html>
