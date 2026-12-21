@@ -260,6 +260,14 @@
         font-size: 23px;
       }
     }
+    
+    #featurePages .card {
+  display: none;
+}
+
+#featurePages .card.active-page {
+  display: block;
+}
   </style>
 </head>
 
@@ -274,14 +282,14 @@
     <p class="nav-label">MENU</p>
 
     <nav>
-      <a href="#" class="active">🏠 Home</a>
-      <a href="#planner">📅 Study Planner</a>
-      <a href="#focus">⏱️ Focus Zone</a>
-      <a href="#grades">📊 Grade Tracker</a>
-      <a href="#quiz">🧠 Quiz Zone</a>
-      <a href="#notes">📝 Notes Library</a>
-      <a href="#goals">🎯 Daily Goals</a>
-    </nav>
+  <a href="#" class="active" onclick="showSection('home', this)">🏠 Home</a>
+  <a href="#" onclick="showSection('planner', this)">📅 Study Planner</a>
+  <a href="#" onclick="showSection('focus', this)">⏱️ Focus Zone</a>
+  <a href="#" onclick="showSection('grades', this)">📊 Grade Tracker</a>
+  <a href="#" onclick="showSection('quiz', this)">🧠 Quiz Zone</a>
+  <a href="#" onclick="showSection('notes', this)">📝 Notes Library</a>
+  <a href="#" onclick="showSection('goals', this)">🎯 Daily Goals</a>
+</nav>
   </aside>
 
   <main>
@@ -301,7 +309,7 @@
 
     <h2 class="section-title">Your Learning Space</h2>
 
-    <div class="cards">
+    <div class="cards" id="featurePages">
       
 <div class="card" id="planner">
   <div class="emoji">📅</div>
@@ -510,6 +518,29 @@ document.getElementById("breakMode").addEventListener("click", () => {
 });
 
 updateTimerDisplay();
+</script>
+  <script>
+function showSection(sectionId, link) {
+  const cards = document.querySelectorAll("#featurePages .card");
+
+  cards.forEach(card => {
+    card.style.display =
+      sectionId === "home" || card.id === sectionId
+        ? "block"
+        : "none";
+  });
+
+  document.querySelectorAll("nav a").forEach(a => {
+    a.classList.remove("active");
+  });
+
+  link.classList.add("active");
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const homeLink = document.querySelector("nav a");
+  showSection("home", homeLink);
+});
 </script>
 </body>
 </html>
