@@ -157,6 +157,59 @@
       font-size: 13px;
       line-height: 1.5;
     }
+    
+#plannerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+#plannerForm input,
+#plannerForm select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e2d5f5;
+  border-radius: 9px;
+  background: #faf8ff;
+  color: #30234a;
+  font-size: 14px;
+}
+
+#plannerForm button {
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #8155c9;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#plannerForm button:hover {
+  background: #7044b8;
+}
+
+.task-item {
+  background: #f5efff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-item button {
+  border: none;
+  background: #8155c9;
+  color: white;
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
 
     .footer {
       text-align: center;
@@ -249,11 +302,37 @@
     <h2 class="section-title">Your Learning Space</h2>
 
     <div class="cards">
-      <div class="card" id="planner">
-        <div class="emoji">📅</div>
-        <h3>Study Planner</h3>
-        <p>Organise your subjects and plan your study sessions.</p>
-      </div>
+      
+<div class="card" id="planner">
+  <div class="emoji">📅</div>
+  <h3>Study Planner</h3>
+  <p>Add and organise your study tasks.</p>
+
+  <form id="plannerForm">
+    <input id="taskName" type="text"
+      placeholder="What do you need to study?" required>
+
+    <select id="taskSubject" required>
+      <option value="">Choose a subject</option>
+      <option>Mathematics</option>
+      <option>English</option>
+      <option>Biology</option>
+      <option>Chemistry</option>
+      <option>Physics</option>
+      <option>Geography</option>
+      <option>History</option>
+      <option>Computer Studies</option>
+      <option>Other</option>
+    </select>
+
+    <input id="taskDate" type="date" required>
+
+    <button type="submit">+ Add Task</button>
+  </form>
+
+  <div id="taskList"></div>
+</div>
+
 
       <div class="card" id="focus">
         <div class="emoji">⏱️</div>
@@ -290,6 +369,67 @@
       Made with 💜 for students everywhere · StudySphere
     </div>
   </main>
+
+</div>
+
+<script>
+
+const plannerForm = document.getElementById("plannerForm");
+const taskList = document.getElementById("taskList");
+
+let tasks = JSON.parse(localStorage.getItem("studyTasks")) || [];
+
+function saveTasks() {
+  localStorage.setItem("studyTasks", JSON.stringify(tasks));
+}
+
+function displayTasks() {
+  taskList.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    const item = document.createElement("div");
+    item.className = "task-item";
+
+    const details = document.createElement("div");
+    details.innerHTML = `
+      <strong>${task.name}</strong><br>
+      <small>${task.subject} · ${task.date}</small>
+    `;
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Delete";
+
+    removeButton.addEventListener("click", () => {
+      tasks.splice(index, 1);
+      saveTasks();
+      displayTasks();
+    });
+
+    item.appendChild(details);
+    item.appendChild(removeButton);
+    taskList.appendChild(item);
+  });
+}
+
+plannerForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("taskName").value.trim();
+  const subject = document.getElementById("taskSubject").value;
+  const date = document.getElementById("taskDate").value;
+
+  if (!name || !subject || !date) return;
+
+  tasks.push({ name, subject, date });
+
+  saveTasks();
+  displayTasks();
+  plannerForm.reset();
+});
+
+displayTasks();
+
+</script>
 
 </body>
 </html>
