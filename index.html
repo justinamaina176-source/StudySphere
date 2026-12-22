@@ -569,6 +569,22 @@
   color: #b64c70;
   cursor: pointer;
 }
+    /* TASK PRIORITY COLOURS */
+
+.task-details small.priority-high {
+  color: #e05252;
+  font-weight: bold;
+}
+
+.task-details small.priority-medium {
+  color: #d69b25;
+  font-weight: bold;
+}
+
+.task-details small.priority-low {
+  color: #399b70;
+  font-weight: bold;
+}
   </style>
 </head>
 
@@ -674,6 +690,13 @@
           <option>Computer Studies</option>
           <option>Other</option>
         </select>
+        
+        <select id="taskPriority" required>
+  <option value="">Choose priority</option>
+  <option value="High">🔴 High Priority</option>
+  <option value="Medium">🟡 Medium Priority</option>
+  <option value="Low">🟢 Low Priority</option>
+</select>
 
         <input id="taskDate" type="date" required>
 
@@ -824,6 +847,10 @@ function displayTasks() {
 
     const date = document.createElement("small");
     date.textContent = "📅 " + task.date;
+   const priority = document.createElement("small");
+priority.textContent = "Priority: " + (task.priority || "Not set");
+
+priority.className = "priority-" + (task.priority || "medium").toLowerCase();
 
     if (task.completed) {
       title.style.textDecoration = "line-through";
@@ -835,6 +862,8 @@ function displayTasks() {
     details.appendChild(subject);
     details.appendChild(document.createElement("br"));
     details.appendChild(date);
+    details.appendChild(document.createElement("br"));
+details.appendChild(priority);
 
     const removeButton = document.createElement("button");
     removeButton.textContent = "Delete";
@@ -861,15 +890,17 @@ plannerForm.addEventListener("submit", function(event) {
   const name = document.getElementById("taskName").value.trim();
   const subject = document.getElementById("taskSubject").value;
   const date = document.getElementById("taskDate").value;
+  const priority = document.getElementById("taskPriority").value;
 
-  if (!name || !subject || !date) return;
+  if (!name || !subject || !date || !priority) return;
 
   tasks.push({
-    name,
-    subject,
-    date,
-    completed: false
-  });
+  name,
+  subject,
+  date,
+  priority,
+  completed: false
+});
 
   saveTasks();
   displayTasks();
