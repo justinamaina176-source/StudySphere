@@ -122,20 +122,22 @@
       font-size: 21px;
     }
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+   .cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  width: 100%;
+}
 
     .card {
-      background: white;
-      padding: 23px;
-      border-radius: 16px;
-      border: 1px solid #eee7f8;
-      min-height: 145px;
-      transition: .2s;
-    }
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  border: 1px solid #eee7f8;
+  min-height: 500px;
+  width: 100%;
+  transition: .2s;
+}
 
     .card:hover {
       transform: translateY(-4px);
@@ -268,6 +270,114 @@
 #featurePages .card.active-page {
   display: block;
 }
+    
+.welcome {
+  background: linear-gradient(135deg, #eee5ff, #faf7ff, #e7dcff);
+  padding: 45px;
+  border-radius: 22px;
+  min-height: 430px;
+  border: 1px solid #e2d5f5;
+  margin-bottom: 25px;
+}
+
+.home-label {
+  color: #8155c9;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.welcome h2 {
+  font-size: 36px;
+  color: #493071;
+  margin-bottom: 15px;
+}
+
+.home-intro {
+  font-size: 17px;
+  color: #70578e;
+  max-width: 650px;
+  line-height: 1.7;
+}
+
+.home-message {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  margin: 30px 0;
+  border-left: 5px solid #a47be0;
+}
+
+.home-message span {
+  color: #8155c9;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.home-message h3 {
+  color: #493071;
+  margin: 12px 0;
+  font-size: 21px;
+}
+
+.home-message p,
+.welcome > p {
+  color: #70578e;
+  line-height: 1.7;
+}
+
+.home-subtitle {
+  color: #493071;
+  margin-bottom: 12px;
+}
+
+.home-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.home-values div {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  color: #8155c9;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.home-values strong {
+  color: #493071;
+}
+
+.home-values span {
+  color: #70578e;
+  font-size: 13px;
+}
+
+.home-ending {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+  .welcome {
+    padding: 25px;
+  }
+
+  .welcome h2 {
+    font-size: 27px;
+  }
+
+  .home-values {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 </head>
 
@@ -301,11 +411,40 @@
       <div class="avatar">S</div>
     </div>
 
-    <section class="welcome">
-      <h2>Welcome to StudySphere! 💜</h2>
-      <p>Your learning journey starts here. Organise your studies,
-      stay focused and make every study session count.</p>
-    </section>
+   
+<section class="welcome" id="home">
+  <div class="home-label">✦ YOUR PERSONAL LEARNING SPACE</div>
+
+  <h2>Welcome to StudySphere! 💜</h2>
+
+  <p class="home-intro">
+    Where curiosity meets creativity, and every small step
+    brings you closer to your goals.
+  </p>
+
+  <div class="home-message">
+    <span>✧ A little reminder</span>
+    <h3>You don't have to be perfect. You just have to keep growing.</h3>
+    <p>Learn at your own pace. Celebrate your progress. Believe in your potential.</p>
+  </div>
+
+  <h3 class="home-subtitle">Your journey starts here ✨</h3>
+
+  <p>
+    StudySphere brings your learning essentials together in one place.
+    Plan your work, focus on your studies, track your progress and
+    build habits that help you thrive.
+  </p>
+
+  <div class="home-values">
+    <div>📚 <strong>Learn</strong><span>Explore and understand.</span></div>
+    <div>🌱 <strong>Grow</strong><span>Improve one step at a time.</span></div>
+    <div>🎯 <strong>Achieve</strong><span>Work towards your goals.</span></div>
+  </div>
+
+  <p class="home-ending">Dream big. Start small. Keep going. ♡</p>
+</section>
+
 
     <h2 class="section-title">Your Learning Space</h2>
 
