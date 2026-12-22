@@ -384,6 +384,110 @@
   }
 }
 
+ /* STUDY PLANNER DESIGN */
+
+#planner {
+  background: #f8f6ff;
+  padding: 28px;
+  min-height: 550px;
+  border: none;
+  box-shadow: none;
+}
+
+.planner-heading {
+  background: linear-gradient(120deg, #eee5ff, #e4d5ff);
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+}
+
+.planner-heading h2 {
+  color: #493071;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.planner-heading p {
+  color: #70578e;
+}
+
+.planner-layout {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: 20px;
+}
+
+.add-task-panel,
+.task-workspace {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  border: 1px solid #eae8f2;
+  box-shadow: 0 5px 20px rgba(100, 70, 150, 0.06);
+}
+
+.add-task-panel h3,
+.task-workspace h3 {
+  color: #493071;
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+#plannerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#plannerForm input,
+#plannerForm select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e2e4ec;
+  border-radius: 12px;
+  background: #faf9ff;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+#plannerForm input:focus,
+#plannerForm select:focus {
+  outline: none;
+  border-color: #9664d8;
+  box-shadow: 0 0 0 3px #eee5ff;
+}
+
+#plannerForm button {
+  background: linear-gradient(120deg, #8051c5, #a477e0);
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#plannerForm button:hover {
+  opacity: 0.9;
+}
+
+.task-workspace-heading p {
+  color: #8b8299;
+  margin-bottom: 20px;
+}
+
+#taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 850px) {
+  .planner-layout {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
@@ -457,35 +561,61 @@
     <div class="cards" id="featurePages">
       
 <div class="card" id="planner">
-  <div class="emoji">📅</div>
-  <h3>Study Planner</h3>
-  <p>Add and organise your study tasks.</p>
 
-  <form id="plannerForm">
-    <input id="taskName" type="text"
-      placeholder="What do you need to study?" required>
+  <div class="planner-heading">
+    <div>
+      <h2>📅 Study Planner</h2>
+      <p>Plan your work. Stay organised. Reach your goals.</p>
+    </div>
+  </div>
 
-    <select id="taskSubject" required>
-      <option value="">Choose a subject</option>
-      <option>Mathematics</option>
-      <option>English</option>
-      <option>Biology</option>
-      <option>Chemistry</option>
-      <option>Physics</option>
-      <option>Geography</option>
-      <option>History</option>
-      <option>Computer Studies</option>
-      <option>Other</option>
-    </select>
+  <div class="planner-layout">
 
-    <input id="taskDate" type="date" required>
+    <!-- LEFT: ADD TASK -->
+    <div class="add-task-panel">
 
-    <button type="submit">+ Add Task</button>
-  </form>
+      <h3>＋ Add Task</h3>
 
-  <div id="taskList"></div>
+      <form id="plannerForm">
+
+        <input id="taskName" type="text"
+          placeholder="What do you need to study?" required>
+
+        <select id="taskSubject" required>
+          <option value="">Choose a subject</option>
+          <option>Mathematics</option>
+          <option>English</option>
+          <option>Biology</option>
+          <option>Chemistry</option>
+          <option>Physics</option>
+          <option>Geography</option>
+          <option>History</option>
+          <option>Computer Studies</option>
+          <option>Other</option>
+        </select>
+
+        <input id="taskDate" type="date" required>
+
+        <button type="submit">+ Add Task</button>
+
+      </form>
+
+    </div>
+
+    <!-- RIGHT: TASK WORKSPACE -->
+    <div class="task-workspace">
+
+      <div class="task-workspace-heading">
+        <h3>My Tasks ✨</h3>
+        <p>Your study goals in one place.</p>
+      </div>
+
+      <div id="taskList"></div>
+
+    </div>
+
+  </div>
 </div>
-
 
       
 <div class="card" id="focus">
