@@ -488,6 +488,87 @@
     grid-template-columns: 1fr;
   }
 }
+    .progress-card {
+  background: linear-gradient(135deg, #f4edff, #ffffff);
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid #eae0fa;
+  margin-bottom: 22px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #493071;
+  flex-wrap: wrap;
+}
+
+.progress-info strong {
+  font-size: 14px;
+  color: #8051c5;
+}
+
+.progress-track {
+  width: 100%;
+  height: 11px;
+  background: #e9e0f5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #8051c5, #bd91ed);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+    /* TASK CARD DESIGN */
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #eee8f7;
+  border-radius: 14px;
+  background: white;
+  margin-bottom: 12px;
+}
+
+.task-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #8051c5;
+  flex-shrink: 0;
+}
+
+.task-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-details strong {
+  color: #493071;
+  font-size: 15px;
+}
+
+.task-details small {
+  color: #8b8299;
+  font-size: 12px;
+}
+
+.task-item button {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 11px;
+  background: #fbeef2;
+  color: #b64c70;
+  cursor: pointer;
+}
   </style>
 </head>
 
@@ -605,6 +686,16 @@
     <!-- RIGHT: TASK WORKSPACE -->
     <div class="task-workspace">
 
+      <div class="progress-card">
+  <div class="progress-info">
+    <span>📊 Today's Progress</span>
+    <strong id="progressText">0 of 0 tasks completed</strong>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
       <div class="task-workspace-heading">
         <h3>My Tasks ✨</h3>
         <p>Your study goals in one place.</p>
@@ -674,8 +765,8 @@
 
 </div>
 
-<script>
 
+<script>
 const plannerForm = document.getElementById("plannerForm");
 const taskList = document.getElementById("taskList");
 
@@ -685,6 +776,26 @@ function saveTasks() {
   localStorage.setItem("studyTasks", JSON.stringify(tasks));
 }
 
+function updateProgress() {
+  const today = new Date();
+  const todayString =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+  const todaysTasks = tasks.filter(task => task.date === todayString);
+  const completed = todaysTasks.filter(task => task.completed).length;
+  const total = todaysTasks.length;
+
+  document.getElementById("progressText").textContent =
+    `${completed} of ${total} tasks completed`;
+
+  const percentage = total === 0 ? 0 : (completed / total) * 100;
+
+  document.getElementById("progressFill").style.width =
+    percentage + "%";
+}
+
 function displayTasks() {
   taskList.innerHTML = "";
 
@@ -692,11 +803,38 @@ function displayTasks() {
     const item = document.createElement("div");
     item.className = "task-item";
 
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = !!task.completed;
+
+    checkbox.addEventListener("change", () => {
+      task.completed = checkbox.checked;
+      saveTasks();
+      displayTasks();
+    });
+
     const details = document.createElement("div");
-    details.innerHTML = `
-      <strong>${task.name}</strong><br>
-      <small>${task.subject} · ${task.date}</small>
-    `;
+    details.className = "task-details";
+
+    const title = document.createElement("strong");
+    title.textContent = task.name;
+
+    const subject = document.createElement("small");
+    subject.textContent = task.subject;
+
+    const date = document.createElement("small");
+    date.textContent = "📅 " + task.date;
+
+    if (task.completed) {
+      title.style.textDecoration = "line-through";
+      title.style.opacity = "0.5";
+    }
+
+    details.appendChild(title);
+    details.appendChild(document.createElement("br"));
+    details.appendChild(subject);
+    details.appendChild(document.createElement("br"));
+    details.appendChild(date);
 
     const removeButton = document.createElement("button");
     removeButton.textContent = "Delete";
@@ -707,10 +845,14 @@ function displayTasks() {
       displayTasks();
     });
 
+    item.appendChild(checkbox);
     item.appendChild(details);
     item.appendChild(removeButton);
+
     taskList.appendChild(item);
   });
+
+  updateProgress();
 }
 
 plannerForm.addEventListener("submit", function(event) {
@@ -722,7 +864,12 @@ plannerForm.addEventListener("submit", function(event) {
 
   if (!name || !subject || !date) return;
 
-  tasks.push({ name, subject, date });
+  tasks.push({
+    name,
+    subject,
+    date,
+    completed: false
+  });
 
   saveTasks();
   displayTasks();
@@ -730,8 +877,8 @@ plannerForm.addEventListener("submit", function(event) {
 });
 
 displayTasks();
-
 </script>
+
 <script>
 let timerSeconds = 25 * 60;
 let timerInterval = null;
