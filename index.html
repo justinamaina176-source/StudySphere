@@ -659,15 +659,40 @@ document.getElementById("breakMode").addEventListener("click", () => {
 updateTimerDisplay();
 </script>
   <script>
+<script>
 function showSection(sectionId, link) {
   const cards = document.querySelectorAll("#featurePages .card");
+  const featurePages = document.getElementById("featurePages");
+  const welcome = document.querySelector(".welcome");
+  const sectionTitle = document.querySelector(".section-title");
 
-  cards.forEach(card => {
-    card.style.display =
-      sectionId === "home" || card.id === sectionId
-        ? "block"
-        : "none";
+  if (sectionId === "home") {
+    welcome.style.display = "block";
+    featurePages.style.display = "none";
+    sectionTitle.style.display = "none";
+  } else {
+    welcome.style.display = "none";
+    featurePages.style.display = "grid";
+    sectionTitle.style.display = "none";
+
+    cards.forEach(card => {
+      card.style.display =
+        card.id === sectionId ? "block" : "none";
+    });
+  }
+
+  document.querySelectorAll("nav a").forEach(a => {
+    a.classList.remove("active");
   });
+
+  link.classList.add("active");
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const homeLink = document.querySelector("nav a");
+  showSection("home", homeLink);
+});
+</script>
 
   document.querySelectorAll("nav a").forEach(a => {
     a.classList.remove("active");
