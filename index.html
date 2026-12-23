@@ -1029,6 +1029,7 @@ updateTimerDisplay();
 </script>
 <script>
 function showSection(sectionId, link) {
+  history.replaceState(null, "", "#" + sectionId);
   const cards = document.querySelectorAll("#featurePages .card");
   const featurePages = document.getElementById("featurePages");
   const welcome = document.querySelector(".welcome");
