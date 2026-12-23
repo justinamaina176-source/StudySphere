@@ -632,13 +632,19 @@
     <p class="nav-label">MENU</p>
 
     <nav>
-  <a href="#" class="active" onclick="showSection('home', this)">🏠 Home</a>
-  <a href="#" onclick="showSection('planner', this)">📅 Study Planner</a>
-  <a href="#" onclick="showSection('focus', this)">⏱️ Focus Zone</a>
-  <a href="#" onclick="showSection('grades', this)">📊 Grade Tracker</a>
-  <a href="#" onclick="showSection('quiz', this)">🧠 Quiz Zone</a>
-  <a href="#" onclick="showSection('notes', this)">📝 Notes Library</a>
-  <a href="#" onclick="showSection('goals', this)">🎯 Daily Goals</a>
+  <a href="#home" class="active" onclick="showSection('home', this); return false;">🏠 Home</a>
+
+  <a href="#planner" onclick="showSection('planner', this); return false;">📅 Study Planner</a>
+
+  <a href="#focus" onclick="showSection('focus', this); return false;">⏱️ Focus Zone</a>
+
+  <a href="#grades" onclick="showSection('grades', this); return false;">📊 Grade Tracker</a>
+
+  <a href="#quiz" onclick="showSection('quiz', this); return false;">🧠 Quiz Zone</a>
+
+  <a href="#notes" onclick="showSection('notes', this); return false;">📝 Notes Library</a>
+
+  <a href="#goals" onclick="showSection('goals', this); return false;">🎯 Daily Goals</a>
 </nav>
   </aside>
 
