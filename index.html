@@ -618,6 +618,189 @@
   border-color: transparent;
   box-shadow: 0 4px 12px rgba(128, 81, 197, 0.2);
 }
+    /* FOCUS ZONE DESIGN */
+
+#focus {
+  background: #f8f6ff;
+  padding: 30px;
+  border: none;
+  box-shadow: none;
+}
+
+.focus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 30px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #eee5ff, #e4d5ff);
+  margin-bottom: 24px;
+}
+
+.focus-label {
+  color: #8051c5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.focus-header h2 {
+  color: #493071;
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.focus-header p {
+  color: #70578e;
+}
+
+.focus-icon {
+  font-size: 36px;
+  background: #ffffff99;
+  border-radius: 16px;
+  padding: 15px;
+}
+
+.focus-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.timer-panel,
+.focus-tip,
+.focus-info {
+  background: white;
+  padding: 28px;
+  border: 1px solid #eae8f2;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(100,70,150,.06);
+}
+
+.timer-panel {
+  text-align: center;
+}
+
+#timerMode {
+  color: #8051c5;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.timer-circle {
+  width: 220px;
+  height: 220px;
+  border: 10px solid #e9ddfb;
+  border-top-color: #8051c5;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 15px auto 25px;
+  background: linear-gradient(145deg, #faf7ff, #f0e8ff);
+}
+
+#timerDisplay {
+  font-size: 48px;
+  font-weight: 800;
+  color: #493071;
+}
+
+.timer-circle span {
+  color: #8b8299;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.timer-controls,
+.mode-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.timer-controls button,
+.mode-btn {
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#startTimer {
+  background: linear-gradient(135deg, #8051c5, #a477e0);
+  color: white;
+}
+
+#pauseTimer,
+#resetTimer {
+  background: #f0eaff;
+  color: #68469b;
+}
+
+.mode-btn {
+  background: #f8f5ff;
+  color: #70578e;
+  border: 1px solid #e8def7;
+}
+
+.mode-btn.active {
+  background: #8051c5;
+  color: white;
+  border-color: #8051c5;
+}
+
+.timer-controls button:hover,
+.mode-btn:hover {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+.focus-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.focus-tip {
+  background: linear-gradient(135deg, #f1eaff, #fff);
+}
+
+.focus-tip span {
+  color: #8051c5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.focus-tip h3,
+.focus-info h3 {
+  color: #493071;
+  margin: 12px 0 8px;
+}
+
+.focus-tip p,
+.focus-info p {
+  color: #81758f;
+  line-height: 1.6;
+}
+
+.focus-info > span {
+  font-size: 26px;
+}
+
+@media (max-width: 850px) {
+  .focus-layout {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
@@ -778,28 +961,65 @@
 
       
 <div class="card" id="focus">
-  <div class="emoji">⏱️</div>
-  <h3>Focus Zone</h3>
-  <p>Stay focused, one session at a time.</p>
 
-  <div id="timerMode">Study Session</div>
-
-  <div id="timerDisplay" style="font-size: 42px; font-weight: bold; color: #8155c9; margin: 20px 0;">
-    25:00
+  <div class="focus-header">
+    <div>
+      <span class="focus-label">✦ YOUR PRODUCTIVITY SPACE</span>
+      <h2>Focus Zone</h2>
+      <p>Small steps. Big achievements.</p>
+    </div>
+    <div class="focus-icon">⏱️</div>
   </div>
 
-  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-    <button id="startTimer">Start</button>
-    <button id="pauseTimer">Pause</button>
-    <button id="resetTimer">Reset</button>
-  </div>
+  <div class="focus-layout">
 
-  <div style="display: flex; gap: 8px; margin-top: 12px;">
-    <button id="studyMode">Study: 25 min</button>
-    <button id="breakMode">Break: 5 min</button>
+    <!-- TIMER AREA -->
+    <div class="timer-panel">
+
+      <div id="timerMode">Study Session</div>
+
+      <div class="timer-circle">
+        <div id="timerDisplay">25:00</div>
+        <span>Stay focused ✨</span>
+      </div>
+
+      <div class="timer-controls">
+        <button id="startTimer" type="button">▶ Start</button>
+        <button id="pauseTimer" type="button">Ⅱ Pause</button>
+        <button id="resetTimer" type="button">↻ Reset</button>
+      </div>
+
+      <div class="mode-controls">
+        <button id="studyMode" type="button" class="mode-btn active">
+          📚 Study · 25 min
+        </button>
+
+        <button id="breakMode" type="button" class="mode-btn">
+          ☕ Break · 5 min
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="focus-side">
+
+      <div class="focus-tip">
+        <span>💜 A LITTLE REMINDER</span>
+        <h3>You've got this!</h3>
+        <p>Focus on one task at a time. Progress is progress.</p>
+      </div>
+
+      <div class="focus-info">
+        <span>🎯</span>
+        <h3>Make today count</h3>
+        <p>Every focused session brings you closer to your goals.</p>
+      </div>
+
+    </div>
+
   </div>
 </div>
-
 
       <div class="card" id="grades">
         <div class="emoji">📊</div>
