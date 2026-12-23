@@ -723,6 +723,12 @@
         <h3>My Tasks ✨</h3>
         <p>Your study goals in one place.</p>
       </div>
+      <div class="task-filters">
+  <button type="button" class="filter-btn active" onclick="filterTasks('All', this)">All</button>
+  <button type="button" class="filter-btn" onclick="filterTasks('High', this)">🔴 High</button>
+  <button type="button" class="filter-btn" onclick="filterTasks('Medium', this)">🟡 Medium</button>
+  <button type="button" class="filter-btn" onclick="filterTasks('Low', this)">🟢 Low</button>
+</div>
 
       <div id="taskList"></div>
 
@@ -819,10 +825,26 @@ function updateProgress() {
     percentage + "%";
 }
 
+  let currentFilter = "All";
+
+function filterTasks(priority, button) {
+  currentFilter = priority;
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  displayTasks();
+}
 function displayTasks() {
   taskList.innerHTML = "";
 
   tasks.forEach((task, index) => {
+    if (currentFilter !== "All" && task.priority !== currentFilter) {
+  return;
+}
     const item = document.createElement("div");
     item.className = "task-item";
 
