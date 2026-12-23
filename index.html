@@ -691,16 +691,23 @@
 .timer-circle {
   width: 220px;
   height: 220px;
-  border: 10px solid #e9ddfb;
-  border-top-color: #8051c5;
+  border: 10px solid transparent;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   margin: 15px auto 25px;
-  background: linear-gradient(145deg, #faf7ff, #f0e8ff);
+
+  background:
+    linear-gradient(145deg, #faf7ff, #f0e8ff) padding-box,
+    conic-gradient(
+      from -90deg,
+      #8051c5 var(--progress, 100%),
+      #e9ddfb 0
+    ) border-box;
 }
+
 
 #timerDisplay {
   font-size: 48px;
@@ -1191,6 +1198,7 @@ plannerForm.addEventListener("submit", function(event) {
 displayTasks();
 </script>
 
+
 <script>
 let timerSeconds = 25 * 60;
 let timerInterval = null;
@@ -1198,6 +1206,7 @@ let currentMode = "study";
 
 const timerDisplay = document.getElementById("timerDisplay");
 const timerMode = document.getElementById("timerMode");
+const timerCircle = document.querySelector(".timer-circle");
 
 function updateTimerDisplay() {
   const minutes = Math.floor(timerSeconds / 60);
@@ -1206,6 +1215,13 @@ function updateTimerDisplay() {
   timerDisplay.textContent =
     String(minutes).padStart(2, "0") + ":" +
     String(seconds).padStart(2, "0");
+
+  const totalSeconds =
+    currentMode === "study" ? 25 * 60 : 5 * 60;
+
+  const progress = (timerSeconds / totalSeconds) * 100;
+
+  timerCircle.style.setProperty("--progress", progress + "%");
 }
 
 function pauseTimer() {
