@@ -1057,8 +1057,19 @@ function showSection(sectionId, link) {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  const homeLink = document.querySelector("nav a");
-  showSection("home", homeLink);
+  const savedSection = window.location.hash.slice(1) || "home";
+
+  const links = document.querySelectorAll("nav a");
+
+  const activeLink = Array.from(links).find(link =>
+    link.getAttribute("onclick").includes("'" + savedSection + "'")
+  );
+
+  showSection(
+    activeLink ? savedSection : "home",
+    activeLink || links[0]
+  );
+});
 });
 </script>
 </body>
