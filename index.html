@@ -1028,8 +1028,11 @@ document.getElementById("breakMode").addEventListener("click", () => {
 updateTimerDisplay();
 </script>
 <script>
+<script>
 function showSection(sectionId, link) {
+
   history.replaceState(null, "", "#" + sectionId);
+
   const cards = document.querySelectorAll("#featurePages .card");
   const featurePages = document.getElementById("featurePages");
   const welcome = document.querySelector(".welcome");
@@ -1058,20 +1061,21 @@ function showSection(sectionId, link) {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  const savedSection = window.location.hash.slice(1) || "home";
 
+  const savedSection = window.location.hash.slice(1) || "home";
   const links = document.querySelectorAll("nav a");
 
   const activeLink = Array.from(links).find(link =>
-    link.getAttribute("onclick").includes("'" + savedSection + "'")
+    link.getAttribute("onclick")?.includes("'" + savedSection + "'")
   );
 
   showSection(
     activeLink ? savedSection : "home",
     activeLink || links[0]
   );
+
 });
-});
+</script>
 </script>
 </body>
 </html>
