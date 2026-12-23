@@ -585,6 +585,39 @@
   color: #399b70;
   font-weight: bold;
 }
+    /* STUDY PLANNER FILTER BUTTONS */
+
+.task-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 25px;
+}
+
+.filter-btn {
+  padding: 11px 20px;
+  border: 1px solid #e8def7;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #70578e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+  background: #f1eaff;
+  border-color: #b99ae8;
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #8051c5, #a477e0);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(128, 81, 197, 0.2);
+}
   </style>
 </head>
 
